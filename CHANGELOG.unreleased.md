@@ -30,3 +30,7 @@ Section headings should be at level 3 (e.g. `### Added`).
 - Fixed system metrics collection hanging and leaving an unkillable process behind when a mounted file system other than the monitored ones stops responding (@dmitryduev in https://github.com/wandb/wandb/pull/13496)
 - Fixed `wandb.setup()` hanging instead of raising an error when the W&B service fails to start (@dmitryduev in https://github.com/wandb/wandb/pull/13502)
 - Launch reports a clear error when a job's Python version is malformed, before it generates the job's Dockerfile (@nicholaspun-wandb in https://github.com/wandb/wandb/pull/13488)
+
+### Added
+
+- `Registry.import_from_huggingface()` imports a Hugging Face model repo into a registry collection server-side, with `Api.check_huggingface_source()`, `Api.huggingface_import()`, and `Api.huggingface_imports()` to check, monitor, and list imports. (@gdecarvalhovaz-lgtm in https://github.com/wandb/wandb/pull/TBD)
