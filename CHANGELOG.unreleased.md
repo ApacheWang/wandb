@@ -29,3 +29,4 @@ Section headings should be at level 3 (e.g. `### Added`).
 - Fixed system metrics collection hanging and leaving an unkillable process behind when a mounted file system other than the monitored ones stops responding (@dmitryduev in https://github.com/wandb/wandb/pull/13496)
 - Fixed `wandb.setup()` hanging instead of raising an error when the W&B service fails to start (@dmitryduev in https://github.com/wandb/wandb/pull/13502)
 - Launch reports a clear error when a job's Python version is malformed, before it generates the job's Dockerfile (@nicholaspun-wandb in https://github.com/wandb/wandb/pull/13488)
+- `Registry.save()` no longer saves other staged changes when a rename is rejected, such as when the name is already taken (@gabrielvaz in https://github.com/wandb/wandb/pull/XXXXX)
