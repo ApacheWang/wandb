@@ -58,7 +58,7 @@ def poll_for_token(
         if token := _poll_once(file):
             return token
 
-        _SLEEP(max(0, min(0.2, end_time - _MONOTONIC())))
+        _SLEEP(max(0, min(0.01, end_time - _MONOTONIC())))
 
     raise ServicePollForTokenError(
         f"Failed to read port info after {timeout} seconds"
