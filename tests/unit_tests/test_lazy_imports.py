@@ -43,6 +43,16 @@ def test_import_wandb_does_not_load(module, modules_loaded_by_import_wandb):
     assert module not in modules_loaded_by_import_wandb
 
 
+def test_telemetry_proxy_does_not_load_requests():
+    loaded = _modules_loaded_by(
+        "import wandb;"
+        " from wandb.analytics.opentelemetry import opentelemetry_proxy as otel;"
+        " otel.OpenTelemetryProxy(settings=wandb.Settings())"
+    )
+
+    assert "requests" not in loaded
+
+
 @pytest.mark.parametrize(
     "module",
     [
