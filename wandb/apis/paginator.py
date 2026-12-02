@@ -118,10 +118,11 @@ class Paginator(Iterator[_WandbT], ABC):
 
     def __next__(self) -> _WandbT:
         self.index += 1
-        if len(self.objects) <= self.index:
+        while len(self.objects) <= self.index:
+            cursor = self.cursor
             if not self._load_page():
                 raise StopIteration
-            if len(self.objects) <= self.index:
+            if len(self.objects) <= self.index and self.cursor in (None, cursor):
                 raise StopIteration
         return self.objects[self.index]
 

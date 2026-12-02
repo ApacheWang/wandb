@@ -2,8 +2,10 @@ import json
 from unittest.mock import Mock
 
 import pytest
+from wandb.apis._generated import GetSweeps
 from wandb.apis.public.sweeps import (
     Sweep,
+    Sweeps,
     _agent_heartbeat,
     _sweep_with_runs,
     _upsert_sweep,
@@ -38,6 +40,20 @@ def _make_sweep(
         },
     )
     return sweep
+
+
+def test_sweeps_iteration_stops_when_connection_is_null():
+    service_api = Mock()
+    service_api.feature_enabled.return_value = True
+    service_api.execute_graphql.side_effect = [
+        GetSweeps.model_validate_json('{"project":{"totalSweeps":0,"sweeps":null}}')
+    ]
+    sweeps = Sweeps(service_api=service_api, entity="entity", project="project")
+
+    with pytest.raises(StopIteration):
+        next(sweeps)
+
+    service_api.execute_graphql.assert_called_once()
 
 
 def test_enqueue_run_sends_correct_mutation(mocker):

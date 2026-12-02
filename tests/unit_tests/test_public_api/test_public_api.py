@@ -609,3 +609,44 @@ def test_project_load__raises_error(monkeypatch):
 
     with pytest.raises(ValueError):
         project._load()
+
+
+def test_webhook_integrations_continue_past_slack_only_page():
+    slack = {
+        "__typename": "SlackIntegration",
+        "id": "slack-id",
+        "teamName": "team",
+        "channelName": "alerts",
+    }
+    webhook = {
+        "__typename": "GenericWebhookIntegration",
+        "id": "webhook-id",
+        "name": "deploy",
+        "urlEndpoint": "https://example.invalid/deploy",
+    }
+    pages = {None: (slack, "slack-cursor"), "slack-cursor": (webhook, None)}
+
+    def execute_graphql(query, *, variables, parse, **kwargs):
+        node, end_cursor = pages[variables["cursor"]]
+        return parse(
+            json.dumps(
+                {
+                    "entity": {
+                        "integrations": {
+                            "edges": [{"node": node}],
+                            "pageInfo": {
+                                "endCursor": end_cursor,
+                                "hasNextPage": end_cursor is not None,
+                            },
+                        }
+                    }
+                }
+            )
+        )
+
+    api = object.__new__(Api)
+    api._service_api = SimpleNamespace(execute_graphql=execute_graphql)
+
+    assert [item.id for item in api.webhook_integrations("team", per_page=1)] == [
+        "webhook-id"
+    ]
