@@ -56,3 +56,11 @@ def test_import_wandb_does_not_load(module, modules_loaded_by_import_wandb):
 )
 def test_cli_does_not_load(module, modules_loaded_by_cli):
     assert module not in modules_loaded_by_cli
+
+
+def test_offline_run_does_not_load_launch(monkeypatch):
+    monkeypatch.setenv("WANDB_MODE", "offline")
+
+    loaded = _modules_loaded_by("import wandb; wandb.init().finish()")
+
+    assert "wandb.sdk.launch" not in loaded
