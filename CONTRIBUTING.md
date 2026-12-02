@@ -4,8 +4,12 @@
 
 # Contributing to `wandb`
 
-We at Weights & Biases ❤️ open source and welcome contributions from the community!
-This guide discusses the development workflow of the `wandb` library.
+We at Weights & Biases ❤️ open source and welcome bug reports and feature requests from the community!
+Please file them as [GitHub Issues](https://github.com/wandb/wandb/issues/new/choose).
+If you already know the fix, describe it or paste the patch into the issue.
+
+Pull requests can be opened only by maintainers with write access to this repository.
+The rest of this guide describes the development workflow of the `wandb` library for them.
 
 ### Table of Contents
 
@@ -48,26 +52,19 @@ Please make sure to update the ToC when you update this page!
       This will help the project keep track of feature requests and bug reports and make sure
       effort is not duplicated.
 
-2.  If you are a first-time contributor, please go to
-    [`https://github.com/wandb/wandb`](https://github.com/wandb/wandb)
-    and click the "Fork" button in the top-right corner of the page.
-    This will create your personal copy of the repository that you will use for development.
+2.  Set up [SSH authentication with GitHub](https://docs.github.com/en/authentication/connecting-to-github-with-ssh)
+    and clone the repository:
 
-    - Set up [SSH authentication with GitHub](https://docs.github.com/en/authentication/connecting-to-github-with-ssh).
-    - Clone the forked project to your machine and add the upstream repository
-      that will point to the main `wandb` project:
-
-      ```shell
-      git clone https://github.com/<your-username>/wandb.git
-      cd wandb
-      git remote add upstream https://github.com/wandb/wandb.git
-      ```
+    ```shell
+    git clone git@github.com:wandb/wandb.git
+    cd wandb
+    ```
 
 3.  Develop your contribution.
-    - Make sure your fork is in sync with the main repository:
+    - Make sure your checkout is up to date:
     ```shell
     git checkout main
-    git pull upstream main
+    git pull origin main
     ```
     - Create a `git` branch where you will develop your contribution.
       Use a sensible name for the branch, for example:
